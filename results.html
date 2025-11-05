@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FoodVerify AI - Ingredient Results</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ec6d",
+              "background-light": "#f6f8f7",
+              "background-dark": "#102218",
+              safe: "#10B981",
+              caution: "#F59E0B",
+              unsafe: "#EF4444",
+            },
+            fontFamily: {
+              display: ["Manrope", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200"
+  >
+    <div class="flex h-screen w-full">
+      <aside
+        class="flex w-64 flex-col border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-black/20 p-4"
+      >
+        <div class="flex items-center gap-3 px-3 py-2">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+            data-alt="FoodVerify AI abstract logo"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuADfUz-q36uYhJydt_bnb-xQxV0NYNp98b0HDCumvYFahc0euD7pL7zLbPM4U3hp7aIn6m9cBuMxRJlU6agFi76B78aMe8dxHIBJoLUpY6wwxlVbIXwHuHJDRMB4qblsbJYGW-2BL4dVepC6VXx1v3vI9eom2BFwBhKiXJBp4Q02O9MzyTQkr12flwPYYx8OJqMeNVv0Oo3B4vC80K_6zu7lWXFv81ItGUvTaS4oyG85mGWbzTdiRY_XVfGPQYU2iT9P5WTcwZprkA');
+            "
+          ></div>
+          <h1
+            class="text-gray-900 dark:text-white text-base font-bold leading-normal"
+          >
+            FoodVerify AI
+          </h1>
+        </div>
+        <nav class="flex flex-col gap-2 mt-8 flex-1">
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
+            href="#"
+          >
+            <p class="text-sm font-medium leading-normal">Dashboard</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-gray-900 dark:text-white"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-variation-settings: 'FILL' 1"
+              >qr_code_scanner</span
+            >
+            <p class="text-sm font-medium leading-normal">Scan</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
+            href="#"
+          >
+            <span class="material-symbols-outlined">medical_information</span>
+            <p class="text-sm font-medium leading-normal">My Conditions</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
+            href="#"
+          >
+            <span class="material-symbols-outlined">history</span>
+            <p class="text-sm font-medium leading-normal">History</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
+            href="#"
+          >
+            <span class="material-symbols-outlined">settings</span>
+            <p class="text-sm font-medium leading-normal">Settings</p>
+          </a>
+        </nav>
+        <div class="mt-auto">
+          <div class="flex items-center gap-3 px-3 py-2">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Profile picture of Jane Doe"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuPxbsicdRMIRXgfan9rFI-lPPQCserETn_2q23MepOvsZH6UUNy7gEUs2zOmedy2k0JFwjCWcg9WM-REXdkVIr8P0bZeMIaJ9j9cAKTOcP9QowUQqHUxTNOvRYol67HUdhd2kL8N-f8f_ZQyvl9CjcSzkwyiHQbzKA0hWjoTFeqT3MFd-ts5c-3lPildNiJNyK3-YcKcE3-dB87hA6cvteo921Ov3Lw1pZEYySINMZ2fhMHc5Tg8uvJ60vI-TkdIofufbQ3tmjUI');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <p
+                class="text-gray-900 dark:text-white text-sm font-bold leading-normal"
+              >
+                Jane Doe
+              </p>
+              <p
+                class="text-gray-500 dark:text-gray-400 text-xs font-normal leading-normal"
+              >
+                jane.doe@email.com
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="flex-1 overflow-y-auto p-8">
+        <div class="mx-auto max-w-7xl">
+          <header
+            class="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+          >
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                Ingredient Analysis
+              </h2>
+              <p class="text-gray-500 dark:text-gray-400">
+                Analysis for "Whole Grain Bread" based on your conditions.
+              </p>
+            </div>
+            <div class="flex items-center gap-4">
+              <button
+                class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em]"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >ios_share</span
+                >
+                <span class="truncate">Share</span>
+              </button>
+              <button
+                class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary/20 hover:bg-primary/30 text-gray-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em]"
+                onclick="window.location='scan.html'"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >qr_code_scanner</span
+                >
+                <span class="truncate">Scan Again</span>
+              </button>
+            </div>
+          </header>
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            <div class="lg:col-span-1 flex flex-col gap-8">
+              <div
+                class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-black/20 p-6 shadow-sm text-center flex flex-col items-center"
+              >
+                <div
+                  class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg w-40 h-40 mb-4"
+                  style="
+                    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCblWLkWH56AO_9gcY3guAbWdRDPTdN93-FOptkfakhJ0oLwg86wkWLJu8wzQf6ycFHg9nWO-YOYuJ2yzWsAn_XlrQZmDWbGXO7L0S6M_f25XHj5YV8BQuoo2a_lALVrpBD3bFoij5sKfnj7-RX-GnfvQOEGYSzRzi3xJ7UoeH8oSRe3uuRINqqn4pL_5gvyiz1qEfS9JjbdN4uhpo8eqTd6PhHWixuSTDNmU9YaQlVsXz9CIPcmCphk4pFBXYK7yD91igkblBnTRo');
+                  "
+                ></div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+                  Whole Grain Bread
+                </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  Good Grains Bakery
+                </p>
+                <div
+                  class="mt-6 flex flex-col items-center gap-2 w-full rounded-lg bg-safe/10 p-4"
+                >
+                  <span
+                    class="material-symbols-outlined text-4xl text-safe"
+                    style="font-variation-settings: 'FILL' 1"
+                    >verified_user</span
+                  >
+                  <p class="text-lg font-bold text-safe">Safe to Eat</p>
+                  <p class="text-sm text-safe/80">
+                    No harmful ingredients found for your conditions.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-2 flex flex-col gap-8">
+              <div
+                class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-black/20 p-6 shadow-sm"
+              >
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+                  Ingredient Breakdown
+                </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  Click on an ingredient for more details.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <div
+                    class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-lg bg-safe/10 px-3"
+                  >
+                    <span class="material-symbols-outlined text-sm text-safe"
+                      >check_circle</span
+                    >
+                    <p class="text-sm font-medium text-safe">
+                      Whole Wheat Flour
+                    </p>
+                  </div>
+                  <div
+                    class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-lg bg-safe/10 px-3"
+                  >
+                    <span class="material-symbols-outlined text-sm text-safe"
+                      >check_circle</span
+                    >
+                    <p class="text-sm font-medium text-safe">Water</p>
+                  </div>
+                  <div
+                    class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-lg bg-caution/10 px-3"
+                  >
+                    <span class="material-symbols-outlined text-sm text-caution"
+                      >warning</span
+                    >
+                    <p class="text-sm font-medium text-caution">Yeast</p>
+                  </div>
+                  <div
+                    class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-lg bg-unsafe/10 px-3"
+                  >
+                    <span class="material-symbols-outlined text-sm text-unsafe"
+                      >cancel</span
+                    >
+                    <p class="text-sm font-medium text-unsafe">Sugar</p>
+                  </div>
+                  <div
+                    class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-lg bg-safe/10 px-3"
+                  >
+                    <span class="material-symbols-outlined text-sm text-safe"
+                      >check_circle</span
+                    >
+                    <p class="text-sm font-medium text-safe">Salt</p>
+                  </div>
+                  <div
+                    class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-lg bg-safe/10 px-3"
+                  >
+                    <span class="material-symbols-outlined text-sm text-safe"
+                      >check_circle</span
+                    >
+                    <p class="text-sm font-medium text-safe">Sunflower Oil</p>
+                  </div>
+                  <div
+                    class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-lg bg-safe/10 px-3"
+                  >
+                    <span class="material-symbols-outlined text-sm text-safe"
+                      >check_circle</span
+                    >
+                    <p class="text-sm font-medium text-safe">Oats</p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-black/20 p-6 shadow-sm"
+              >
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+                  AI Recommendations
+                </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  Safer alternatives based on your health profile.
+                </p>
+                <div class="mt-4 flex flex-col gap-3">
+                  <div
+                    class="flex items-center gap-4 rounded-lg p-3 hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                  >
+                    <div
+                      class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12 shrink-0"
+                      style="
+                        background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbAD0ilnfP5yoPo52Y_7_rH-7mQWLiKZT9-XV3ikm9XBHPHYj2R9usFPsur4eHCefl_ELlilbLlOT1KTwlaIZCYE84BUHsC6D0_hZf-aMswbpTV4z7d5j0HUwfkukLJuiMUuWufLrNLUYENcu3KrC7xO4FEwQGwutxx_h-jEWXYRm0fzIZTl7iaFwTY5iEY5SgAXp5NjlP5WHNDZY5CbciArUXlByU36vZHAnQZw8nlgD8qiKulw_TXRU6tClsjJeAx5s9wwOS6Hw');
+                      "
+                    ></div>
+                    <div class="flex-1">
+                      <p class="font-semibold text-gray-800 dark:text-gray-200">
+                        Keto-Friendly Bread
+                      </p>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">
+                        Zero sugar, low carb
+                      </p>
+                    </div>
+                    <div
+                      class="flex h-7 items-center justify-center gap-x-2 rounded-full bg-safe/10 px-3"
+                    >
+                      <p class="text-sm font-medium text-safe">Recommended</p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center gap-4 rounded-lg p-3 hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                  >
+                    <div
+                      class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12 shrink-0"
+                      style="
+                        background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbAD0ilnfP5yoPo52Y_7_rH-7mQWLiKZT9-XV3ikm9XBHPHYj2R9usFPsur4eHCefl_ELlilbLlOT1KTwlaIZCYE84BUHsC6D0_hZf-aMswbpTV4z7d5j0HUwfkukLJuiMUuWufLrNLUYENcu3KrC7xO4FEwQGwutxx_h-jEWXYRm0fzIZTl7iaFwTY5iEY5SgAXp5NjlP5WHNDZY5CbciArUXlByU36vZHAnQZw8nlgD8qiKulw_TXRU6tClsjJeAx5s9wwOS6Hw');
+                      "
+                    ></div>
+                    <div class="flex-1">
+                      <p class="font-semibold text-gray-800 dark:text-gray-200">
+                        Gluten-Free Oat Bread
+                      </p>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">
+                        Perfect for gluten intolerance
+                      </p>
+                    </div>
+                    <div
+                      class="flex h-7 items-center justify-center gap-x-2 rounded-full bg-safe/10 px-3"
+                    >
+                      <p class="text-sm font-medium text-safe">Recommended</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

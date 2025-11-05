@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FoodVerify AI - Scan Options</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ec6d",
+              "background-light": "#f6f8f7",
+              "background-dark": "#102218",
+            },
+            fontFamily: {
+              display: ["Manrope", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      video {
+        border-radius: 0.75rem;
+        width: 100%;
+        height: auto;
+        margin-top: 1rem;
+      }
+      #preview {
+        max-width: 100%;
+        border-radius: 0.75rem;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body class="bg-background-light dark:bg-background-dark font-display">
+    <div class="relative flex min-h-screen w-full">
+      <!-- SideNavBar -->
+      <aside
+        class="flex h-screen w-64 flex-col justify-between bg-[#f8fcfa] dark:bg-gray-900 p-4 border-r border-gray-200 dark:border-gray-800 fixed"
+      >
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="FoodVerify AI company logo"
+              style="
+                background-image: url('https://res.cloudinary.com/dsxrxux2j/image/upload/v1762363426/VerifyAI_logo-removebg-preview_xstxmq.png');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h1
+                class="text-[#0d1b13] dark:text-gray-100 text-base font-bold leading-normal"
+              >
+                FoodVerify AI
+              </h1>
+              <p
+                class="text-[#4c9a6c] dark:text-primary/80 text-sm font-normal leading-normal"
+              >
+                AI Health Assistant
+              </p>
+            </div>
+          </div>
+          <nav class="flex flex-col gap-2 flex-grow">
+            <!-- Dashboard -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/20 text-primary"
+              href="home.html"
+            >
+              <p class="text-sm font-semibold">Dashboard</p>
+            </a>
+
+            <!-- Scan -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="scan.html"
+            >
+              <span class="material-symbols-outlined">qr_code_scanner</span>
+              <p class="text-sm font-medium">Scan</p>
+            </a>
+
+            <!-- My Conditions -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="healthconditions.html"
+            >
+              <span class="material-symbols-outlined">health_and_safety</span>
+              <p class="text-sm font-medium">My Conditions</p>
+            </a>
+
+            <!-- History -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="profile&history.html"
+            >
+              <span class="material-symbols-outlined">history</span>
+              <p class="text-sm font-medium">History</p>
+            </a>
+
+            <!-- Settings -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="#"
+            >
+              <span class="material-symbols-outlined">settings</span>
+              <p class="text-sm font-medium">Settings</p>
+            </a>
+          </nav>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-3 px-3 py-2">
+              <span
+                class="material-symbols-outlined text-2xl text-[#0d1b13] dark:text-gray-300"
+                >account_circle</span
+              >
+              <p
+                class="text-[#0d1b13] dark:text-gray-300 text-sm font-medium leading-normal"
+              >
+                John Appleseed
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="ml-64 flex-1 p-8">
+        <div class="flex flex-col max-w-5xl mx-auto">
+          <!-- PageHeading -->
+          <div class="flex flex-wrap justify-between gap-3 mb-8">
+            <div class="flex min-w-72 flex-col gap-2">
+              <h1
+                class="text-[#0d1b13] dark:text-gray-100 text-4xl font-black leading-tight tracking-[-0.033em]"
+              >
+                Check Food for Your Health Conditions
+              </h1>
+              <p
+                class="text-[#4c9a6c] dark:text-primary/80 text-base font-normal leading-normal"
+              >
+                Choose one of the methods below to analyze a food item.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 @container">
+            <!-- Card 1: Scan with Camera -->
+            <div
+              class="flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-[#f8fcfa] dark:bg-gray-800/50 p-6"
+            >
+              <div class="flex items-center gap-4 mb-4">
+                <span
+                  class="material-symbols-outlined text-3xl text-[#0d1b13] dark:text-primary"
+                  >photo_camera</span
+                >
+                <p
+                  class="text-[#0d1b13] dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em]"
+                >
+                  Scan with Camera
+                </p>
+              </div>
+              <p
+                class="text-[#4c9a6c] dark:text-gray-400 text-base font-normal leading-normal flex-grow"
+              >
+                Point your camera at a food label or barcode to instantly
+                analyze it.
+              </p>
+              <button
+                id="openCameraBtn"
+                class="flex mt-4 min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-[#0d1b13] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90"
+              >
+                <span class="truncate">Open Camera</span>
+              </button>
+              <video id="cameraStream" autoplay playsinline></video>
+            </div>
+
+            <!-- Card 2: Upload Image -->
+            <div
+              class="flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-[#f8fcfa] dark:bg-gray-800/50 p-6"
+            >
+              <div class="flex items-center gap-4 mb-4">
+                <span
+                  class="material-symbols-outlined text-3xl text-[#0d1b13] dark:text-primary"
+                  >upload_file</span
+                >
+                <p
+                  class="text-[#0d1b13] dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em]"
+                >
+                  Upload an Image
+                </p>
+              </div>
+              <p
+                class="text-[#4c9a6c] dark:text-gray-400 text-base font-normal leading-normal mb-4"
+              >
+                Upload a photo of the food's nutritional label or ingredient
+                list.
+              </p>
+              <div
+                class="flex flex-col items-center gap-4 rounded-lg border-2 border-dashed border-[#cfe7d9] dark:border-primary/30 p-6 text-center"
+              >
+                <p
+                  class="text-[#0d1b13] dark:text-gray-300 text-sm font-normal leading-normal"
+                >
+                  Drag and drop or browse to upload.
+                </p>
+                <input
+                  type="file"
+                  id="fileInput"
+                  accept="image/*"
+                  class="hidden"
+                />
+                <button
+                  id="browseBtn"
+                  class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#e7f3ec] dark:bg-primary/20 text-[#0d1b13] dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 dark:hover:bg-primary/30"
+                >
+                  <span class="truncate">Browse Files</span>
+                </button>
+                <img id="preview" src="" alt="" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Paste Ingredients -->
+          <div
+            class="mt-6 flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-[#f8fcfa] dark:bg-gray-800/50 p-6"
+          >
+            <div class="flex items-center gap-4 mb-4">
+              <span
+                class="material-symbols-outlined text-3xl text-[#0d1b13] dark:text-primary"
+                >edit_document</span
+              >
+              <p
+                class="text-[#0d1b13] dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em]"
+              >
+                Paste Ingredients
+              </p>
+            </div>
+            <p
+              class="text-[#4c9a6c] dark:text-gray-400 text-base font-normal leading-normal mb-4"
+            >
+              Copy and paste the ingredient list from a website or document.
+            </p>
+            <textarea
+              class="w-full h-32 p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-[#0d1b13] dark:text-gray-200 focus:ring-2 focus:ring-primary/50 focus:border-primary/50"
+              placeholder="e.g., Enriched flour, sugar, palm oil..."
+            ></textarea>
+            <button
+              id="analyzeBtn"
+              class="flex mt-4 min-w-[84px] max-w-xs cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-[#0d1b13] text-sm font-bold leading-normal tracking-[0.015em] self-start hover:bg-opacity-90"
+            >
+              <span class="truncate">Analyze Text</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+      // 1️⃣ Open Camera
+      document
+        .getElementById("openCameraBtn")
+        .addEventListener("click", async () => {
+          const video = document.getElementById("cameraStream");
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              video: true,
+            });
+            video.srcObject = stream;
+          } catch (err) {
+            alert("Camera access denied or not available.");
+            console.error(err);
+          }
+        });
+
+      // 2️⃣ Upload File + Preview
+      const browseBtn = document.getElementById("browseBtn");
+      const fileInput = document.getElementById("fileInput");
+      const preview = document.getElementById("preview");
+
+      browseBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => (preview.src = event.target.result);
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // 3️⃣ Analyze Text → Go to results.html
+      document.getElementById("analyzeBtn").addEventListener("click", () => {
+        window.location.href = "results.html";
+      });
+    </script>
+  </body>
+</html>

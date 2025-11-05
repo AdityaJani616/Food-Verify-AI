@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FoodVerify AI - Welcome</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ec6d",
+              "background-light": "#f6f8f7",
+              "background-dark": "#102218",
+              "text-light": "#0d1b13",
+              "text-dark": "#e8f3ee",
+              "subtext-light": "#4c9a6c",
+              "subtext-dark": "#a7f3d0",
+              "card-light": "#ffffff",
+              "card-dark": "#1a2c22",
+              "active-light": "#e7f3ec",
+              "active-dark": "#1f3a2b",
+              mint: "#13ec6d",
+              "soft-aqua": "#e0f8f0",
+            },
+            fontFamily: {
+              display: ["Manrope", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1rem",
+              full: "9999px",
+            },
+            boxShadow: {
+              soft: "0 4px 12px 0 rgba(0, 0, 0, 0.05)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .gradient-bg {
+        background: radial-gradient(
+          circle at 10% 20%,
+          rgba(224, 248, 240, 0.5) 0%,
+          rgba(255, 255, 255, 0) 30%
+        );
+      }
+    </style>
+  </head>
+  <body class="bg-background-light font-display text-text-light">
+    <div
+      class="flex min-h-screen flex-col items-center justify-center p-4 sm:p-6 lg:p-8 gradient-bg"
+    >
+      <div
+        class="grid w-full max-w-screen-xl grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16 xl:gap-24"
+      >
+        <div
+          class="flex flex-col justify-center py-12 text-center lg:text-left"
+        >
+          <div class="flex flex-col items-center lg:items-start">
+            <div
+              class="bg-center bg-no-repeat aspect-[1/1] bg-contain size-20 mb-4"
+              data-alt="FoodVerify AI Logo"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_SGQcemMvL_OkUQB0gBgCNxaTjR2QvXJ_ooBUjnIkY69Dk0USxesvXWHaXByiysyie2DaEtHEkGgXBjp_Ru7ZkPyVcplaOZDMmVjIgVVf1TmMBKdDi0276o9wqBggyI1KmqIK_D1UWkcrvqEXAnY1nebSg_ox3rMNKgf70u3dzbsxmcdn9oo2IlnNdXWyxS4NVgJRgNuFuXCGrZP4mMjTg0RcEbrNi4ljE-SPIA-hIbtWLd3MBharMezaetJlzrrAxSlXJmDAmE0');
+              "
+            ></div>
+            <h1
+              class="text-4xl font-extrabold tracking-tight text-text-light sm:text-5xl"
+            >
+              Eat Smart. Stay Safe.
+            </h1>
+            <p class="mt-4 text-lg text-subtext-light">
+              AI food scanning that protects your health.
+            </p>
+          </div>
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-mint text-2xl"
+                >qr_code_scanner</span
+              >
+              <span class="text-text-light">Scan any food or ingredient</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-mint text-2xl"
+                >shield</span
+              >
+              <span class="text-text-light"
+                >Instantly detect risky ingredients</span
+              >
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-mint text-2xl"
+                >favorite</span
+              >
+              <span class="text-text-light"
+                >Personalized to your health conditions</span
+              >
+            </li>
+          </ul>
+          <div
+            class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center justify-center lg:justify-start"
+          >
+            <button
+              class="flex min-w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-mint text-background-dark text-base font-bold transition-transform hover:scale-105 shadow-md"
+              onclick="window.location='home.html'"
+            >
+              <span class="truncate">Get Started</span>
+            </button>
+            <button
+              class="flex min-w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 border-2 border-soft-aqua text-text-light text-base font-bold transition-colors hover:bg-soft-aqua"
+            >
+              <span class="truncate">Login</span>
+            </button>
+          </div>
+          <p class="mt-6 text-xs text-subtext-light">
+            No doctor visits. No stress. Just smart eating.
+          </p>
+        </div>
+        <div
+          class="flex flex-col justify-center rounded-2xl bg-card-light p-8 shadow-soft sm:p-12"
+        >
+          <h2
+            class="text-2xl font-bold tracking-tight text-text-light text-center"
+          >
+            Tell us about your health
+          </h2>
+          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div
+              class="group flex cursor-pointer items-center gap-4 rounded-xl border border-gray-200 p-4 transition-all hover:border-mint hover:bg-soft-aqua"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-lg bg-soft-aqua group-hover:bg-white"
+              >
+                <span class="material-symbols-outlined text-subtext-light"
+                  >bloodtype</span
+                >
+              </div>
+              <span class="font-semibold text-text-light">Diabetes</span>
+            </div>
+            <div
+              class="group flex cursor-pointer items-center gap-4 rounded-xl border border-gray-200 p-4 transition-all hover:border-mint hover:bg-soft-aqua"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-lg bg-soft-aqua group-hover:bg-white"
+              >
+                <span class="material-symbols-outlined text-subtext-light"
+                  >allergies</span
+                >
+              </div>
+              <span class="font-semibold text-text-light">Food Allergies</span>
+            </div>
+            <div
+              class="group flex cursor-pointer items-center gap-4 rounded-xl border border-gray-200 p-4 transition-all hover:border-mint hover:bg-soft-aqua"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-lg bg-soft-aqua group-hover:bg-white"
+              >
+                <span class="material-symbols-outlined text-subtext-light"
+                  >monitor_heart</span
+                >
+              </div>
+              <span class="font-semibold text-text-light">Hypertension</span>
+            </div>
+            <div
+              class="group flex cursor-pointer items-center gap-4 rounded-xl border border-gray-200 p-4 transition-all hover:border-mint hover:bg-soft-aqua"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-lg bg-soft-aqua group-hover:bg-white"
+              >
+                <span class="material-symbols-outlined text-subtext-light"
+                  >liquor</span
+                >
+              </div>
+              <span class="font-semibold text-text-light"
+                >Lactose Intolerance</span
+              >
+            </div>
+            <div
+              class="group flex cursor-pointer items-center gap-4 rounded-xl border border-gray-200 p-4 transition-all hover:border-mint hover:bg-soft-aqua sm:col-span-2"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-lg bg-soft-aqua group-hover:bg-white"
+              >
+                <span class="material-symbols-outlined text-subtext-light"
+                  >add_circle</span
+                >
+              </div>
+              <span class="font-semibold text-text-light">Other</span>
+            </div>
+          </div>
+          <button
+            class="mt-8 w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-mint text-background-dark text-base font-bold transition-transform hover:scale-105 shadow-md"
+            onclick="window.location='healthconditions.html'"
+          >
+            <span class="truncate">Continue</span>
+          </button>
+        </div>
+      </div>
+      <footer class="w-full text-center py-8 mt-8">
+        <p class="text-sm text-subtext-light">
+          FoodVerify AI — Eat Smart. Stay Safe.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

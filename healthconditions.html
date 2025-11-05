@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FoodVerify AI - My Conditions</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ec6d",
+              "background-light": "#f6f8f7",
+              "background-dark": "#102218",
+              safe: "#10B981",
+              caution: "#F59E0B",
+              unsafe: "#EF4444",
+            },
+            fontFamily: {
+              display: ["Manrope", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200"
+  >
+    <div class="flex h-screen w-full">
+      <aside
+        class="flex w-64 flex-col justify-between border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-black/20 p-4"
+      >
+        <div>
+          <div class="flex items-center gap-3 px-3 py-2">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="FoodVerify AI abstract logo"
+              style="
+                background-image: url('https://res.cloudinary.com/dsxrxux2j/image/upload/v1762363426/VerifyAI_logo-removebg-preview_xstxmq.png');
+              "
+            ></div>
+            <h1
+              class="text-gray-900 dark:text-white text-base font-bold leading-normal"
+            >
+              FoodVerify AI
+            </h1>
+          </div>
+          <nav class="flex flex-col gap-2 flex-grow">
+            <!-- Dashboard -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/20 text-primary"
+              href="home.html"
+            >
+              <p class="text-sm font-semibold">Dashboard</p>
+            </a>
+
+            <!-- Scan -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="scan.html"
+            >
+              <span class="material-symbols-outlined">qr_code_scanner</span>
+              <p class="text-sm font-medium">Scan</p>
+            </a>
+
+            <!-- My Conditions -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="healthconditions.html"
+            >
+              <span class="material-symbols-outlined">health_and_safety</span>
+              <p class="text-sm font-medium">My Conditions</p>
+            </a>
+
+            <!-- History -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="profile&history.html"
+            >
+              <span class="material-symbols-outlined">history</span>
+              <p class="text-sm font-medium">History</p>
+            </a>
+
+            <!-- Settings -->
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary transition-colors"
+              href="#"
+            >
+              <span class="material-symbols-outlined">settings</span>
+              <p class="text-sm font-medium">Settings</p>
+            </a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3 p-2 rounded-lg">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+            data-alt="Profile picture of Jane Doe"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuPxbsicdRMIRXgfan9rFI-lPPQCserETn_2q23MepOvsZH6UUNy7gEUs2zOmedy2k0JFwjCWcg9WM-REXdkVIr8P0bZeMIaJ9j9cAKTOcP9QowUQqHUxTNOvRYol67HUdhd2kL8N-f8f_ZQyvl9CjcSzkwyiHQbzKA0hWjoTFeqT3MFd-ts5c-3lPildNiJNyK3-YcKcE3-dB87hA6cvteo921Ov3Lw1pZEYySINMZ2fhMHc5Tg8uvJ60vI-TkdIofufbQ3tmjUI');
+            "
+          ></div>
+          <div class="flex flex-col">
+            <p class="text-sm font-semibold text-gray-800 dark:text-gray-200">
+              Jane Doe
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              jane.doe@email.com
+            </p>
+          </div>
+        </div>
+      </aside>
+      <main class="flex-1 overflow-y-auto p-8">
+        <div class="mx-auto max-w-4xl">
+          <div class="flex flex-col gap-8">
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                My Health Conditions
+              </h2>
+              <p class="mt-1 text-gray-500 dark:text-gray-400">
+                Select your health conditions to get personalized food safety
+                analysis.
+              </p>
+            </div>
+            <div
+              class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-black/20 p-6 shadow-sm"
+            >
+              <div
+                class="flex flex-col sm:flex-row sm:items-center sm:justify-between"
+              >
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+                  Selected Conditions
+                </h3>
+                <button
+                  class="mt-2 sm:mt-0 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary/20 hover:bg-primary/30 text-gray-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em]"
+                >
+                  <span class="truncate">Save Changes</span>
+                </button>
+              </div>
+              <div
+                class="mt-4 flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-700 pb-6"
+              >
+                <div
+                  class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 pl-3 pr-2"
+                >
+                  <p class="text-sm font-medium text-gray-900 dark:text-white">
+                    Diabetes
+                  </p>
+                  <button
+                    class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                  >
+                    <span class="material-symbols-outlined text-base"
+                      >close</span
+                    >
+                  </button>
+                </div>
+                <div
+                  class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 pl-3 pr-2"
+                >
+                  <p class="text-sm font-medium text-gray-900 dark:text-white">
+                    Gluten-Intolerance
+                  </p>
+                  <button
+                    class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                  >
+                    <span class="material-symbols-outlined text-base"
+                      >close</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="mt-6">
+                <div class="relative">
+                  <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                    >search</span
+                  >
+                  <input
+                    class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-background-light dark:bg-gray-800 py-2 pl-10 pr-4 text-sm focus:border-primary focus:ring-primary dark:placeholder-gray-500"
+                    placeholder="Search conditions..."
+                    type="text"
+                  />
+                </div>
+              </div>
+              <div
+                class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Peanut Allergy</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Lactose Intolerance</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >High Blood Pressure</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Celiac Disease</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Shellfish Allergy</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Tree Nut Allergy</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Low-FODMAP Diet</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Vegetarian</span
+                  >
+                </label>
+                <label
+                  class="flex items-center gap-3 rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-800/50 cursor-pointer"
+                >
+                  <input
+                    class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/50 dark:bg-gray-700 dark:border-gray-600"
+                    type="checkbox"
+                  />
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Vegan</span
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
